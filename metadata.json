@@ -1,0 +1,6 @@
+{
+  "name": "KlonLab",
+  "description": "Etkileşimli klonlama simülasyonu, soru bankası, sesli dersler, Reels kartları ve Klon Atölyesi web uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
