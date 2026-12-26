@@ -1,1 +1,200 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --kl-bg: #f8fbff;
+  --kl-frost: #f0f5fd;
+  --kl-card: #ffffff;
+  --kl-chamber: #e7f0fd;
+  --kl-border: #c9ddf5;
+  --kl-primary: #1a56db;
+  --kl-on-primary: #ffffff;
+  --kl-primary-container: #dbeafe;
+  --kl-secondary: #d97706;
+  --kl-secondary-container: #fef3c7;
+  --kl-on-secondary: #ffffff;
+  --kl-tertiary: #0284c7;
+  --kl-tertiary-container: #e0f2fe;
+  --kl-success: #2563eb;
+  --kl-alert: #dc2626;
+  --kl-alert-container: #fee2e2;
+  --kl-text: #0f1d36;
+  --kl-text-muted: #475e7b;
+  --kl-scrim: #0a192f;
+  --kl-font-body: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --kl-font-display: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-size: 17px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 8rem;
+  }
+
+  html,
+  body {
+    background-color: var(--kl-bg);
+    color: var(--kl-text);
+    font-family: var(--kl-font-body);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--kl-font-display);
+    text-wrap: balance;
+    line-height: 1.25;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--kl-primary);
+    outline-offset: 2px;
+  }
+
+  .font-mono-num {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.kl-float {
+  animation: subtleFloat 4s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+.kl-pulse-ring {
+  animation: pulseRing 1.8s ease-out infinite;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverseSlow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.kl-spin-slow {
+  transform-origin: center;
+  animation: spinSlow 14s linear infinite;
+}
+
+.kl-spin-reverse-slow {
+  transform-origin: center;
+  animation: spinReverseSlow 10s linear infinite;
+}
+
+@keyframes fuseGlideLeft {
+  0% {
+    transform: translateX(-64px) scale(1);
+    opacity: 0.95;
+  }
+  55% {
+    transform: translateX(-4px) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0px) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes fuseGlideRight {
+  0% {
+    transform: translateX(64px) scale(1);
+    opacity: 0.95;
+  }
+  55% {
+    transform: translateX(4px) scale(0.88);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0px) scale(0.45);
+    opacity: 0;
+  }
+}
+
+@keyframes fuseFlash {
+  0%, 38% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  56% {
+    transform: scale(1.18);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes fuseMergedAppear {
+  0%, 48% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  72% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.kl-fuse-left {
+  animation: fuseGlideLeft 2.1s ease-in-out forwards;
+}
+
+.kl-fuse-right {
+  animation: fuseGlideRight 2.1s ease-in-out forwards;
+}
+
+.kl-fuse-flash {
+  animation: fuseFlash 2.1s ease-out forwards;
+}
+
+.kl-fuse-merged {
+  animation: fuseMergedAppear 2.1s ease-out forwards;
+}
